@@ -1,0 +1,49 @@
+<script setup>
+import { ref } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
+import { login } from '../auth'
+
+const email = ref('')
+const password = ref('')
+const error = ref('')
+const loading = ref(false)
+const router = useRouter()
+const route = useRoute()
+
+async function submit() {
+  error.value = ''
+  if (!email.value || !password.value) {
+    error.value = 'Please enter your email and password.'
+    return
+  }
+  loading.value = true
+  try {
+    await login(email.value, password.value)
+    router.push(route.query.redirect || '/prices')
+  } catch (e) {
+    error.value = e.response?.data?.message || 'Something went wrong. Please try again.'
+  } finally {
+    loading.value = false
+  }
+}
+</script>
+
+<template>
+  <div class="login">
+    <h1>Sign in</h1>
+    <form @submit.prevent="submit">
+      <label>Email <input v-model="email" type="email" /></label>
+      <label>Password <input v-model="password" type="password" /></label>
+      <p v-if="error" class="error">{{ error }}</p>
+      <button :disabled="loading">{{ loading ? 'Signing in...' : 'Sign in' }}</button>
+    </form>
+  </div>
+</template>
+
+<style scoped>
+.login { max-width: 360px; margin: 60px auto; padding: 0 16px; }
+label { display: block; margin-bottom: 12px; }
+input { display: block; width: 100%; padding: 8px; margin-top: 4px; }
+.error { color: #c00; }
+button { width: 100%; padding: 10px; }
+</style>
