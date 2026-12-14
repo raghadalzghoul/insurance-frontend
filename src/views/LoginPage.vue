@@ -41,9 +41,30 @@ async function submit() {
 </template>
 
 <style scoped>
-.login { max-width: 360px; margin: 60px auto; padding: 0 16px; }
-label { display: block; margin-bottom: 12px; }
-input { display: block; width: 100%; padding: 8px; margin-top: 4px; }
-.error { color: #c00; }
-button { width: 100%; padding: 10px; }
+.login {
+  max-width: 360px;
+  margin: 60px auto;
+  padding: 0 16px;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+}
+
+.error {
+  color: #c00;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+}
 </style>

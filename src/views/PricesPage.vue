@@ -1,3 +1,125 @@
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import api from '../api'
+import InsurerCard from '../components/InsurerCard.vue'
+const propertyCost = ref('')
+const contentsCost = ref('')
+const insurers = ref([])
+const loading = ref(false)
+const error = ref('')
+const router = useRouter()
+async function search() {
+
+    error.value = ''
+
+    if (!propertyCost.value && !contentsCost.value) {
+
+        error.value = 'Enter the property value, the contents value, or both.'
+
+        return
+
+    }
+
+    loading.value = true
+
+    insurers.value = []
+
+    try {
+
+        const res = await api.getPrices({
+
+            property_cost: propertyCost.value || undefined,
+
+            contents_cost: contentsCost.value || undefined,
+
+        })
+
+        insurers.value = res.data.data
+
+    } catch (e) {
+
+        error.value = e.response?.data?.message || 'Could not load prices. Please try again.'
+
+    } finally {
+
+        loading.value = false
+
+    }
+}
+function choose(insurer) {
+
+    router.push({
+
+        path: '/policies/new',
+
+        query: {
+
+            provider: insurer.id,
+
+            property_cost: propertyCost.value || undefined,
+
+            contents_cost: contentsCost.value || undefined,
+
+        },
+
+    })
+}
+</script>
 <template>
-  <h1>Prices (coming next)</h1>
+
+    <h1>Compare prices</h1>
+
+    <form class="search" @submit.prevent="search">
+
+        <label>Property value (SAR)
+
+            <input v-model="propertyCost" type="number" min="1" placeholder="e.g. 500000" />
+
+        </label>
+
+        <label>Contents value (SAR)
+
+            <input v-model="contentsCost" type="number" min="1" placeholder="e.g. 100000" />
+
+        </label>
+
+        <button :disabled="loading">{{ loading ? 'Loading...' : 'Get prices' }}</button>
+
+    </form>
+
+    <p v-if="error" class="error">
+
+        {{ error }}
+
+        <button v-if="!loading && (propertyCost || contentsCost)" @click="search">Try again</button>
+
+    </p>
+
+    <div class="cards">
+
+        <InsurerCard v-for="insurer in insurers" :key="insurer.id" :insurer="insurer" @select="choose" />
+
+    </div>
 </template>
+<style scoped>
+.search {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+    margin-bottom: 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .search {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
