@@ -81,8 +81,8 @@ load()
 </div>
 </template>
 <style scoped>
-.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #ddd; border-radius: 10px; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; }
-th { background: #fafafa; font-size: 0.85rem; }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); }
+td:not(:first-child), th:not(:first-child) { text-align: right; }
+td:first-child { font-weight: 600; }
 </style>

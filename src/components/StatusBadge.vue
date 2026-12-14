@@ -16,9 +16,9 @@ awaiting_payment: 'Awaiting payment',
 <span class="badge" :class="props.status">{{ labels[props.status] || props.status }}</span>
 </template>
 <style scoped>
-.badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
-  
-background: #eee; color: #444; }
-.paid { background: #dff5ea; color: #07603f; }
-.awaiting_payment { background: #fff3d6; color: #8a5a00; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.8rem;
+  font-weight: 600; background: #f3f4f6; color: #374151; white-space: nowrap; }
+.badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.paid { background: #dcfce7; color: #166534; }
+.awaiting_payment { background: #fef3c7; color: #92400e; }
 </style>

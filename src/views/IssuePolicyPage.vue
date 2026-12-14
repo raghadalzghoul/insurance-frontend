@@ -551,16 +551,21 @@ The customer agrees to the terms and conditions
 </form>
 </template>
 <style scoped>
-.box { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.lookup { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 12px; }
-.lookup button { margin-top: 22px; }
-h2 { font-size: 1.1rem; margin: 20px 0 10px; }
-.muted { color: #555; }
-.terms { display: flex; gap: 8px; align-items: center; margin: 16px 0 8px; }
+.box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+  box-shadow: var(--shadow); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.lookup { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 16px; max-width: 520px; }
+.lookup > :first-child { flex: 1; }
+.lookup button { margin-top: 27px; white-space: nowrap; }
+h2 { font-size: 1rem; margin: 28px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); color: var(--primary); }
+.muted { color: var(--muted); background: var(--bg); padding: 10px 14px; border-radius: 8px; }
+.terms { display: flex; gap: 10px; align-items: center; margin: 24px 0 12px; font-weight: 500; }
 .terms input { width: auto; }
-.summary p { margin: 6px 0; }
-.pay { display: inline-block; margin-top: 12px; padding: 10px 18px; background: #0a7; color: #fff;
-  
-border-radius: 6px; text-decoration: none; font-weight: 600; }
+button[type='submit'] { padding: 12px 28px; font-size: 1rem; margin-top: 8px; }
+.summary { max-width: 560px; }
+.summary p { margin: 8px 0; }
+.pay { display: inline-block; margin: 14px 0 6px; padding: 11px 24px; background: var(--primary); color: #fff;
+  border-radius: 8px; text-decoration: none; font-weight: 700; }
+.pay:hover { background: var(--primary-dark); text-decoration: none; }
+@media (max-width: 600px) { .box { padding: 18px; } .lookup { max-width: none; } }
 </style>

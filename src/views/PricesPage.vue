@@ -103,23 +103,10 @@ function choose(insurer) {
     </div>
 </template>
 <style scoped>
-.search {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 12px;
-    align-items: end;
-    margin-bottom: 16px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    gap: 16px;
-}
-
-@media (max-width: 600px) {
-    .search {
-        grid-template-columns: 1fr;
-    }
-}
+.search { display: grid; grid-template-columns: 1fr 1fr auto; gap: 14px; align-items: end; margin-bottom: 20px;
+  background: var(--card); padding: 20px; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.search label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 0.9rem; }
+.search button { padding: 10px 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; }
+@media (max-width: 640px) { .search { grid-template-columns: 1fr; } }
 </style>

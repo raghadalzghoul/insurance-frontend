@@ -162,13 +162,17 @@ No documents yet. They appear after payment (press Refresh).
 </div>
 </template>
 <style scoped>
-.box { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; margin-top: 12px; }
-.head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
-.links { display: flex; gap: 16px; flex-wrap: wrap; }
-.muted { color: #555; }
-h2 { font-size: 1.05rem; margin: 20px 0 8px; }
-dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; margin: 0; }
-dt { color: #555; }
-dd { margin: 0; }
-@media (max-width: 600px) { dl { grid-template-columns: 1fr; } dt { font-weight: 600; } }
+.box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+  margin-top: 14px; box-shadow: var(--shadow); }
+.head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  padding-bottom: 14px; margin-bottom: 8px; border-bottom: 1px solid var(--border); }
+.head h1 { margin: 0; }
+.links { display: flex; gap: 18px; flex-wrap: wrap; padding: 12px 14px; background: var(--bg); border-radius: 8px; }
+.muted { color: var(--muted); }
+h2 { font-size: 1rem; margin: 26px 0 10px; color: var(--primary); }
+dl { display: grid; grid-template-columns: 200px 1fr; gap: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+dt, dd { padding: 9px 14px; border-bottom: 1px solid var(--border); margin: 0; }
+dt { color: var(--muted); background: #f9fafb; font-size: 0.9rem; }
+dl > :nth-last-child(-n + 2) { border-bottom: 0; }
+@media (max-width: 600px) { .box { padding: 18px; } dl { grid-template-columns: 1fr; } dt { border-bottom: 0; padding-bottom: 2px; } }
 </style>

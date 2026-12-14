@@ -111,11 +111,12 @@ The documents usually arrive in about 20 seconds. Press "Check again".
 </div>
 </template>
 <style scoped>
-.box { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; max-width: 560px; }
-.big { font-size: 1.15rem; font-weight: 600; }
-.ok { color: #07603f; }
-.wait { color: #8a5a00; }
-.muted { color: #555; }
-.links { display: flex; gap: 16px; }
-.actions { display: flex; gap: 16px; align-items: center; margin-top: 16px; }
+.box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+  max-width: 600px; margin: 0 auto; box-shadow: var(--shadow); }
+.big { font-size: 1.1rem; font-weight: 600; padding: 14px 16px; border-radius: 10px; }
+.ok { color: #166534; background: #dcfce7; }
+.wait { color: #92400e; background: #fef3c7; }
+.muted { color: var(--muted); }
+.links { display: flex; gap: 16px; flex-wrap: wrap; }
+.actions { display: flex; gap: 16px; align-items: center; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
 </style>

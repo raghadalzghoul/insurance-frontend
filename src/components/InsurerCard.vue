@@ -36,9 +36,15 @@ Deductible: {{ insurer.deductible_percentage }}% (min {{ insurer.minimum_deducti
 </div>
 </template>
 <style scoped>
-.card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 16px; display: flex; flex-direction: column; }
-.logo { height: 48px; object-fit: contain; align-self: flex-start; }
-.price { font-size: 1.5rem; font-weight: 700; color: #0a7; margin: 4px 0; }
-.deductible { color: #555; font-size: 0.9rem; }
-ul { padding-left: 18px; flex: 1; text-transform: capitalize; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px;
+  display: flex; flex-direction: column; box-shadow: var(--shadow); transition: transform 0.15s, box-shadow 0.15s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(16, 24, 40, 0.1); }
+.logo { height: 44px; max-width: 140px; object-fit: contain; align-self: flex-start; margin-bottom: 10px; }
+h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.price { font-size: 1.7rem; font-weight: 800; color: var(--primary); margin: 4px 0 2px; }
+.deductible { color: var(--muted); font-size: 0.85rem; margin: 0 0 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+ul { list-style: none; padding: 0; margin: 0 0 16px; flex: 1; text-transform: capitalize; font-size: 0.9rem; }
+li { padding: 3px 0 3px 22px; position: relative; }
+li::before { content: '✓'; position: absolute; left: 0; color: var(--primary); font-weight: 700; }
+button { width: 100%; padding: 10px; }
 </style>

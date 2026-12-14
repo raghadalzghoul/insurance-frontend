@@ -41,30 +41,12 @@ async function submit() {
 </template>
 
 <style scoped>
-.login {
-  max-width: 360px;
-  margin: 60px auto;
-  padding: 0 16px;
-}
-
-label {
-  display: block;
-  margin-bottom: 12px;
-}
-
-input {
-  display: block;
-  width: 100%;
-  padding: 8px;
-  margin-top: 4px;
-}
-
-.error {
-  color: #c00;
-}
-
-button {
-  width: 100%;
-  padding: 10px;
-}
+.login { max-width: 400px; margin: 72px auto; padding: 32px 28px; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow); }
+.login::before { content: 'Yasmina Insurance'; display: block; color: var(--primary); font-weight: 800; margin-bottom: 6px; }
+h1 { margin-bottom: 20px; }
+label { display: block; margin-bottom: 14px; font-weight: 600; font-size: 0.9rem; }
+input { display: block; width: 100%; margin-top: 6px; }
+button { width: 100%; padding: 11px; margin-top: 6px; }
+@media (max-width: 480px) { .login { margin: 24px auto; padding: 24px 18px; } }
 </style>

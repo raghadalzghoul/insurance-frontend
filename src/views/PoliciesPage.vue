@@ -197,11 +197,14 @@ loadAgents()
 </div>
 </template>
 <style scoped>
-.filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; margin-bottom: 16px; }
-.table-wrap { overflow-x: auto; background: #fff; border: 1px solid #ddd; border-radius: 10px; }
-table { width: 100%; border-collapse: collapse; }
-th, td { padding: 10px; text-align: left; border-bottom: 1px solid #eee; white-space: nowrap; }
-th { background: #fafafa; font-size: 0.85rem; }
-.pager { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 16px; }
-@media (max-width: 700px) { .filters { grid-template-columns: 1fr; } }
+.filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 12px; margin-bottom: 18px; background: var(--card);
+  padding: 16px; border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+.table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: var(--shadow); }
+td, th { white-space: nowrap; }
+.pager { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 18px; color: var(--muted);
+  font-size: 0.9rem; flex-wrap: wrap; }
+.pager button { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+.pager button:hover:not(:disabled) { background: var(--bg); }
+@media (max-width: 760px) { .filters { grid-template-columns: 1fr; } }
 </style>
