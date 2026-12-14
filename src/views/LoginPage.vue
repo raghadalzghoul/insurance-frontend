@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { login } from '../auth'
+import { t } from '../i18n'
 
 const email = ref('')
 const password = ref('')
@@ -13,7 +14,7 @@ const route = useRoute()
 async function submit() {
   error.value = ''
   if (!email.value || !password.value) {
-    error.value = 'Please enter your email and password.'
+    error.value = t('Please enter your email and password.')
     return
   }
   loading.value = true
@@ -21,7 +22,7 @@ async function submit() {
     await login(email.value, password.value)
     router.push(route.query.redirect || '/prices')
   } catch (e) {
-    error.value = e.response?.data?.message || 'Something went wrong. Please try again.'
+    error.value = e.response?.data?.message || t('Something went wrong. Please try again.')
   } finally {
     loading.value = false
   }
@@ -30,12 +31,12 @@ async function submit() {
 
 <template>
   <div class="login">
-    <h1>Sign in</h1>
+    <h1>{{ t('Sign in') }}</h1>
     <form @submit.prevent="submit">
-      <label>Email <input v-model="email" type="email" /></label>
-      <label>Password <input v-model="password" type="password" /></label>
+      <label>{{ t('Email') }} <input v-model="email" type="email" /></label>
+      <label>{{ t('Password') }} <input v-model="password" type="password" /></label>
       <p v-if="error" class="error">{{ error }}</p>
-      <button :disabled="loading">{{ loading ? 'Signing in...' : 'Sign in' }}</button>
+      <button :disabled="loading">{{ loading ? t('Signing in...') : t('Sign in') }}</button>
     </form>
   </div>
 </template>

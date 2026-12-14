@@ -1,4 +1,5 @@
 <script setup>
+import { t } from '../i18n'
 
 defineProps({
   
@@ -11,7 +12,7 @@ error: { type: String, default: '' },
   
 <label class="field" :class="{ 'has-error': error }">
     
-<span class="field-label">{{ label }}</span>
+<span class="field-label">{{ t(label) }}</span>
     
 <slot />
     

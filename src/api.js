@@ -18,5 +18,14 @@ export default {
   listPolicies: (params) => http.get('/api/policies', { params }),
   getPolicy: (id) => http.get(`/api/policies/${id}`),
   refreshPolicy: (id) => http.post(`/api/policies/${id}/refresh`),
+  listDocuments: (id) => http.get(`/api/policies/${id}/documents`),
+  uploadDocument: (id, file) => {
+    const form = new FormData()   // files are sent as multipart/form-data, not JSON
+    form.append('document', file)
+    return http.post(`/api/policies/${id}/documents`, form)
+  },
+  // The file comes back as a blob, so the login cookie is used and the file stays private.
+  downloadDocument: (id, documentId) =>
+    http.get(`/api/policies/${id}/documents/${documentId}`, { responseType: 'blob' }),
   getReport: () => http.get('/api/reports/agents'),
 }

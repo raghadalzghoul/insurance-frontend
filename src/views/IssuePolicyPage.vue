@@ -2,6 +2,7 @@
 import { ref, reactive, computed } from 'vue'
 import { useRoute } from 'vue-router'
 import api from '../api'
+import { t } from '../i18n'
 import FormField from '../components/FormField.vue'
 const route = useRoute()
 
@@ -123,7 +124,7 @@ const code = shortAddress.value.trim().toUpperCase()
   
 if (!/^[A-Z]{4}\d{4}$/.test(code)) {
     
-addressError.value = 'Use 4 letters and 4 numbers, for example RRRD2929.'
+addressError.value = t('Use 4 letters and 4 numbers, for example RRRD2929.')
     
 return
   
@@ -157,11 +158,11 @@ form.address.zip_code = a.zip_code || ''
     
 if (e.response?.status === 404) {
       
-addressError.value = 'Address not found. You can type the address by hand below.'
+addressError.value = t('Address not found. You can type the address by hand below.')
     
 } else {
       
-addressError.value = e.response?.data?.message || 'Lookup failed. Please try again.'
+addressError.value = e.response?.data?.message || t('Lookup failed. Please try again.')
     
 }
   
@@ -182,7 +183,7 @@ const b = form.building_details
   
 const a = form.address
   
-const need = (key, value, text = 'This field is required.') => {
+const need = (key, value, text = t('This field is required.')) => {
     
 if (value === '' || value === null || value === undefined) e[key] = [text]
   
@@ -204,7 +205,7 @@ need('personal_details.nationality_id', p.nationality_id)
   
 if (!/^\+9665\d{8}$/.test(p.phone_number)) {
     
-e['personal_details.phone_number'] = ['Use +9665 and 8 numbers, for example +966512345678.']
+e['personal_details.phone_number'] = [t('Use +9665 and 8 numbers, for example +966512345678.')]
   
 }
   
@@ -218,19 +219,19 @@ for (const key of Object.keys(a)) need('address.' + key, a[key])
   
 if (!/^SA\d{4}[A-Z0-9]{18}$/.test(form.iban.replaceAll(' ', '').toUpperCase())) {
     
-e.iban = ['IBAN must start with SA and have 24 characters.']
+e.iban = [t('IBAN must start with SA and have 24 characters.')]
   
 }
   
 if (!form.start_date || form.start_date < tomorrow()) {
     
-e.start_date = ['Start date must be tomorrow or later.']
+e.start_date = [t('Start date must be tomorrow or later.')]
   
 }
   
 if (!form.has_agreed_to_terms_and_conditions) {
     
-e.has_agreed_to_terms_and_conditions = ['The customer must agree to the terms.']
+e.has_agreed_to_terms_and_conditions = [t('The customer must agree to the terms.')]
   
 }
   
@@ -245,7 +246,7 @@ message.value = ''
   
 if (!validate()) {
     
-message.value = 'Please fix the fields in red.'
+message.value = t('Please fix the fields in red.')
     
 return
   
@@ -279,13 +280,13 @@ if (e.response?.status === 422) {
       
 errors.value = e.response.data.errors || {}
       
-message.value = e.response.data.message || 'Please fix the fields in red.'
+message.value = e.response.data.message || t('Please fix the fields in red.')
     
 } else {
       
 // 503 (Yasmina down), 401, network error...
       
-message.value = e.response?.data?.message || 'Something went wrong. Please try again.'
+message.value = e.response?.data?.message || t('Something went wrong. Please try again.')
     
 }
   
@@ -302,9 +303,9 @@ loading.value = false
   
 <div v-if="!provider">
     
-<p class="error">Please choose an insurer first.</p>
+<p class="error">{{ t('Please choose an insurer first.') }}</p>
     
-<RouterLink to="/prices">Back to prices</RouterLink>
+<RouterLink to="/prices">{{ t('Back to prices') }}</RouterLink>
   
 </div>
   
@@ -312,18 +313,18 @@ loading.value = false
   
 <div v-else-if="policy" class="box summary">
     
-<h1>Policy created ✅</h1>
+<h1>{{ t('Policy created ✅') }}</h1>
     
-<p>Customer: <b>{{ policy.customer?.name }}</b></p>
+<p>{{ t('Customer') }}: <b>{{ policy.customer?.name }}</b></p>
     
-<p>Price: <b>{{ policy.price }} SAR</b></p>
+<p>{{ t('Price') }}: <b>{{ policy.price }} {{ t('SAR') }}</b></p>
     
-<p>Status: <b>{{ policy.status }}</b></p>
+<p>{{ t('Status') }}: <b>{{ policy.status }}</b></p>
     
-<a v-if="policy.payment_url" :href="policy.payment_url" class="pay">Pay now</a>
+<a v-if="policy.payment_url" :href="policy.payment_url" class="pay">{{ t('Pay now') }}</a>
 
  
-<p><RouterLink :to="`/policies/${policy.id}`">Open the policy</RouterLink></p>
+<p><RouterLink :to="`/policies/${policy.id}`">{{ t('Open the policy') }}</RouterLink></p>
   
 </div>
   
@@ -331,21 +332,21 @@ loading.value = false
   
 <form v-else class="box" @submit.prevent="submit" novalidate>
     
-<h1>New policy</h1>
+<h1>{{ t('New policy') }}</h1>
     
 <p class="muted">
       
-Insurer: <b>{{ provider }}</b> ·
+{{ t('Insurer') }}: <b>{{ provider }}</b> ·
       
-Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} SAR
+{{ t('Property') }}: {{ propertyCost || '-' }} {{ t('SAR') }} · {{ t('Contents') }}: {{ contentsCost || '-' }} {{ t('SAR') }}
       
-· <RouterLink to="/prices">change</RouterLink>
+· <RouterLink to="/prices">{{ t('change') }}</RouterLink>
     
 </p>
     
 <p v-if="message" class="error">{{ message }}</p>
     
-<h2>Customer</h2>
+<h2>{{ t('Customer') }}</h2>
     
 <div class="grid">
       
@@ -365,11 +366,11 @@ Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} S
         
 <select v-model="form.personal_details.gender">
           
-<option value="">Choose...</option>
+<option value="">{{ t('Choose...') }}</option>
           
-<option value="M">Male</option>
+<option value="M">{{ t('Male') }}</option>
           
-<option value="F">Female</option>
+<option value="F">{{ t('Female') }}</option>
         
 </select>
       
@@ -409,7 +410,7 @@ Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} S
     
 </div>
     
-<h2>Building</h2>
+<h2>{{ t('Building') }}</h2>
     
 <div class="grid">
       
@@ -417,13 +418,13 @@ Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} S
         
 <select v-model="form.building_details.building_type">
           
-<option value="">Choose...</option>
+<option value="">{{ t('Choose...') }}</option>
           
-<option value="apartment">Apartment</option>
+<option value="apartment">{{ t('Apartment') }}</option>
           
-<option value="villa">Villa</option>
+<option value="villa">{{ t('Villa') }}</option>
           
-<option value="private_accommodation">Private accommodation</option>
+<option value="private_accommodation">{{ t('Private accommodation') }}</option>
         
 </select>
       
@@ -443,7 +444,7 @@ Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} S
     
 </div>
     
-<h2>Address</h2>
+<h2>{{ t('Address') }}</h2>
     
 <div class="lookup">
       
@@ -455,7 +456,7 @@ Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} S
       
 <button type="button" :disabled="addressLoading" @click="lookup">
         
-{{ addressLoading ? 'Looking...' : 'Look up' }}
+{{ addressLoading ? t('Looking...') : t('Look up') }}
       
 </button>
     
@@ -484,7 +485,7 @@ Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} S
 <FormField label="City" :error="err('address.city_name')">
         
 <select v-model="form.address.city_name">
-          <option value="">Choose...</option>
+          <option value="">{{ t('Choose...') }}</option>
           <option v-for="c in cityOptions" :key="c" :value="c">{{ c }}</option>
         </select>
       
@@ -510,7 +511,7 @@ Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} S
     
 </div>
     
-<h2>Policy</h2>
+<h2>{{ t('Policy') }}</h2>
     
 <div class="grid">
       
@@ -532,7 +533,7 @@ Property: {{ propertyCost || '-' }} SAR · Contents: {{ contentsCost || '-' }} S
       
 <input v-model="form.has_agreed_to_terms_and_conditions" type="checkbox" />
       
-The customer agrees to the terms and conditions
+{{ t('The customer agrees to the terms and conditions') }}
     
 </label>
     
@@ -544,7 +545,7 @@ The customer agrees to the terms and conditions
     
 <button type="submit" :disabled="loading">
       
-{{ loading ? 'Creating policy...' : 'Create policy' }}
+{{ loading ? t('Creating policy...') : t('Create policy') }}
     
 </button>
   

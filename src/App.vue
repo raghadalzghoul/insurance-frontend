@@ -1,6 +1,7 @@
 <script setup>
 import { useRouter } from 'vue-router'
 import { user, logout } from './auth'
+import { t, lang, toggleLang } from './i18n'
 const router = useRouter()
 async function signOut() {
   
@@ -16,24 +17,26 @@ router.push('/login')
    
 <nav>
       
-<RouterLink to="/prices">New quote</RouterLink>
+<RouterLink to="/prices">{{ t('New quote') }}</RouterLink>
       
-<RouterLink to="/policies">Policies</RouterLink>
+<RouterLink to="/policies">{{ t('Policies') }}</RouterLink>
       
-<RouterLink v-if="user.role === 'manager'" to="/reports/agents">Report</RouterLink>
+<RouterLink v-if="user.role === 'manager'" to="/reports/agents">{{ t('Report') }}</RouterLink>
     
 </nav>
     
 <div class="me">
       
-<span>{{ user.name }} ({{ user.role }})</span>
+<span>{{ user.name }} ({{ t(user.role) }})</span>
       
-<button @click="signOut">Sign out</button>
+<button class="lang-btn" @click="toggleLang">{{ lang === 'ar' ? 'EN' : 'ع' }}</button>
+<button @click="signOut">{{ t('Sign out') }}</button>
     
 </div>
   
 </header>
   
+<button v-if="!user" class="lang-btn lang-float" @click="toggleLang">{{ lang === 'ar' ? 'EN' : 'ع' }}</button>
 <main class="page">
     
 <RouterView />
@@ -67,7 +70,7 @@ a:hover { text-decoration: underline; }
 .topbar { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center;
   flex-wrap: wrap; gap: 10px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--border);
   box-shadow: 0 1px 3px rgba(16, 24, 40, 0.04); }
-.topbar::before { content: 'Yasmina Insurance'; font-weight: 800; color: var(--primary); font-size: 1.1rem; margin-right: auto; }
+.topbar::before { content: 'Yasmina Insurance'; font-weight: 800; color: var(--primary); font-size: 1.1rem; margin-inline-end: auto; }
 .topbar nav { display: flex; gap: 6px; flex-wrap: wrap; }
 .topbar nav a { color: var(--muted); padding: 7px 14px; border-radius: 999px; }
 .topbar nav a:hover { color: var(--primary); background: var(--primary-soft); text-decoration: none; }
@@ -93,7 +96,7 @@ input[type='checkbox'] { width: 18px; height: 18px; accent-color: var(--primary)
 
 /* Tables */
 table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
-th { text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+th { text-align: start; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
   background: #f9fafb; padding: 12px 14px; border-bottom: 1px solid var(--border); }
 td { padding: 12px 14px; border-bottom: 1px solid var(--border); }
 tbody tr:last-child td { border-bottom: 0; }
@@ -106,6 +109,12 @@ p.error { display: flex; align-items: center; justify-content: space-between; fl
 p.error button { background: #fff; color: var(--danger); border-color: #fecaca; padding: 6px 12px; }
 p.error button:hover:not(:disabled) { background: #fee2e2; }
 .muted { color: var(--muted); }
+
+/* Language button and Arabic font */
+.lang-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; min-width: 44px; }
+.lang-btn:hover:not(:disabled) { background: var(--bg); }
+.lang-float { position: fixed; top: 14px; inset-inline-end: 14px; z-index: 20; }
+html[lang='ar'] body { font-family: Tahoma, 'Segoe UI', Arial, sans-serif; }
 
 @media (max-width: 600px) {
   .topbar { padding: 10px 14px; }

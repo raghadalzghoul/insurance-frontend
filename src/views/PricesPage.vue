@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import api from '../api'
+import { t } from '../i18n'
 import InsurerCard from '../components/InsurerCard.vue'
 const propertyCost = ref('')
 const contentsCost = ref('')
@@ -15,7 +16,7 @@ async function search() {
 
     if (!propertyCost.value && !contentsCost.value) {
 
-        error.value = 'Enter the property value, the contents value, or both.'
+        error.value = t('Enter the property value, the contents value, or both.')
 
         return
 
@@ -39,7 +40,7 @@ async function search() {
 
     } catch (e) {
 
-        error.value = e.response?.data?.message || 'Could not load prices. Please try again.'
+        error.value = e.response?.data?.message || t('Could not load prices. Please try again.')
 
     } finally {
 
@@ -68,23 +69,23 @@ function choose(insurer) {
 </script>
 <template>
 
-    <h1>Compare prices</h1>
+    <h1>{{ t('Compare prices') }}</h1>
 
     <form class="search" @submit.prevent="search">
 
-        <label>Property value (SAR)
+        <label>{{ t('Property value (SAR)') }}
 
             <input v-model="propertyCost" type="number" min="1" placeholder="e.g. 500000" />
 
         </label>
 
-        <label>Contents value (SAR)
+        <label>{{ t('Contents value (SAR)') }}
 
             <input v-model="contentsCost" type="number" min="1" placeholder="e.g. 100000" />
 
         </label>
 
-        <button :disabled="loading">{{ loading ? 'Loading...' : 'Get prices' }}</button>
+        <button :disabled="loading">{{ loading ? t('Loading...') : t('Get prices') }}</button>
 
     </form>
 
@@ -92,7 +93,7 @@ function choose(insurer) {
 
         {{ error }}
 
-        <button v-if="!loading && (propertyCost || contentsCost)" @click="search">Try again</button>
+        <button v-if="!loading && (propertyCost || contentsCost)" @click="search">{{ t('Try again') }}</button>
 
     </p>
 

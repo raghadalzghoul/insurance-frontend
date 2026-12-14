@@ -2,6 +2,7 @@
 import { ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import api from '../api'
+import { t } from '../i18n'
 import { user } from '../auth'
 import StatusBadge from '../components/StatusBadge.vue'
 const route = useRoute()
@@ -47,7 +48,7 @@ meta.value = res.data.meta
   
 } catch (e) {
     
-error.value = e.response?.data?.message || 'Could not load policies. Please try again.'
+error.value = e.response?.data?.message || t('Could not load policies. Please try again.')
   
 } finally {
     
@@ -92,43 +93,43 @@ loadAgents()
 </script>
 <template>
   
-<h1>Policies</h1>
+<h1>{{ t('Policies') }}</h1>
   
 <form class="filters" @submit.prevent="applyFilters">
     
-<input v-model="search" placeholder="Customer name or ID number" />
+<input v-model="search" :placeholder="t('Customer name or ID number')" />
     
 <select v-model="status">
       
-<option value="">All statuses</option>
+<option value="">{{ t('All statuses') }}</option>
       
-<option value="awaiting_payment">Awaiting payment</option>
+<option value="awaiting_payment">{{ t('Awaiting payment') }}</option>
       
-<option value="paid">Paid</option>
+<option value="paid">{{ t('Paid') }}</option>
     
 </select>
     
 <select v-if="isManager()" v-model="agentId">
       
-<option value="">All agents</option>
+<option value="">{{ t('All agents') }}</option>
       
 <option v-for="a in agents" :key="a.agent_id" :value="a.agent_id">{{ a.agent_name }}</option>
     
 </select>
     
-<button :disabled="loading">Search</button>
+<button :disabled="loading">{{ t('Search') }}</button>
   
 </form>
   
 <p v-if="error" class="error">
     
-{{ error }} <button @click="load">Try again</button>
+{{ error }} <button @click="load">{{ t('Try again') }}</button>
   
 </p>
   
-<p v-else-if="loading">Loading...</p>
+<p v-else-if="loading">{{ t('Loading...') }}</p>
   
-<p v-else-if="policies.length === 0">No policies found.</p>
+<p v-else-if="policies.length === 0">{{ t('No policies found.') }}</p>
   
 <div v-else class="table-wrap">
     
@@ -138,19 +139,19 @@ loadAgents()
         
 <tr>
           
-<th>Date</th>
+<th>{{ t('Date') }}</th>
           
-<th>Customer</th>
+<th>{{ t('Customer') }}</th>
           
-<th>ID number</th>
+<th>{{ t('ID number') }}</th>
           
-<th>Insurer</th>
+<th>{{ t('Insurer') }}</th>
           
-<th>Price</th>
+<th>{{ t('Price') }}</th>
           
-<th>Status</th>
+<th>{{ t('Status') }}</th>
           
-<th v-if="isManager()">Agent</th>
+<th v-if="isManager()">{{ t('Agent') }}</th>
           
 <th></th>
         
@@ -170,13 +171,13 @@ loadAgents()
           
 <td>{{ p.insurance_provider }}</td>
           
-<td>{{ p.price }} SAR</td>
+<td>{{ p.price }} {{ t('SAR') }}</td>
           
 <td><StatusBadge :status="p.status" /></td>
           
 <td v-if="isManager()">{{ p.agent?.name }}</td>
           
-<td><RouterLink :to="`/policies/${p.id}`">Open</RouterLink></td>
+<td><RouterLink :to="`/policies/${p.id}`">{{ t('Open') }}</RouterLink></td>
         
 </tr>
       
@@ -188,11 +189,11 @@ loadAgents()
   
 <div v-if="meta && meta.last_page > 1" class="pager">
     
-<button :disabled="loading || meta.current_page <= 1" @click="goTo(meta.current_page - 1)">Previous</button>
+<button :disabled="loading || meta.current_page <= 1" @click="goTo(meta.current_page - 1)">{{ t('Previous') }}</button>
     
-<span>Page {{ meta.current_page }} of {{ meta.last_page }} ({{ meta.total }} policies)</span>
+<span>{{ t('Page') }} {{ meta.current_page }} {{ t('of') }} {{ meta.last_page }} ({{ meta.total }})</span>
     
-<button :disabled="loading || meta.current_page >= meta.last_page" @click="goTo(meta.current_page + 1)">Next</button>
+<button :disabled="loading || meta.current_page >= meta.last_page" @click="goTo(meta.current_page + 1)">{{ t('Next') }}</button>
   
 </div>
 </template>
